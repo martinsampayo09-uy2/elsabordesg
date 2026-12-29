@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Sabor de SG — Brasa & Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --surface: #171412;
+      --surface-elevated: #201b18;
+      --surface-hover: #29221e;
+      --ink: #fafaf9;
+      --muted: #a8a29e;
+      --border: #2e2723;
+      --border-strong: #443a34;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-ink: #1c1004;
+      --flame: #ef4444;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+      --shadow-amber: 0 8px 28px -6px rgba(245, 158, 11, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(239, 68, 68, 0.1) 0%, transparent 40%);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 14px 130px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #1f1916 0%, #120f0d 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tag-open::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      box-shadow: 0 0 8px var(--whatsapp);
+    }
+
+    .title {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(2.7rem, 8vw, 4rem);
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .title span {
+      color: var(--amber-bright);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .sg-stamp {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fbbf24, #d97706 65%, #78350f 100%);
+      color: #140c02;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18), 0 8px 20px rgba(0, 0, 0, 0.6);
+      transform: rotate(4deg);
+    }
+
+    .sg-stamp small {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .sg-stamp strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber-bright);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .phone-pill:hover {
+      background: rgba(245, 158, 11, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* ================= CARRUSEL DE PLATOS ================= */
+    .carousel-section {
+      margin-bottom: 26px;
+    }
+
+    .carousel-shell {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #120f0d;
+      box-shadow: var(--shadow-card);
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+      background: #1a1411;
+      overflow: hidden;
+    }
+
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.08) contrast(1.05);
+      transform: scale(1.03);
+      transition: transform 4s ease;
+    }
+
+    .carousel-slide.active .slide-img {
+      transform: scale(1.1);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 10, 9, 0.15) 0%, rgba(12, 10, 9, 0.55) 45%, rgba(12, 10, 9, 0.96) 100%),
+        linear-gradient(90deg, rgba(12, 10, 9, 0.78) 0%, transparent 65%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slide-text {
+      max-width: 440px;
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-bright);
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-word {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 7vw, 3.3rem);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+      text-transform: uppercase;
+    }
+
+    .slide-word span {
+      color: var(--amber-bright);
+    }
+
+    .slide-desc {
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: #e7e5e4;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 12, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .slide-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      color: var(--amber-bright);
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .slide-add-btn {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: var(--amber-ink);
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-amber);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .slide-add-btn:hover {
+      filter: brightness(1.07);
+    }
+
+    .slide-add-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Flechas */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 10, 9, 0.65);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--amber);
+      color: var(--amber-ink);
+      border-color: var(--amber);
+    }
+
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    /* Puntos indicadores */
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      right: 18px;
+      z-index: 5;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--amber-bright);
+    }
+
+    /* Encabezados de sección */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      font-size: 1.25rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .section-note {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Tarjetas de platos */
+    .menu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .menu-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .menu-item.highlight {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, #1c1612 65%);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 10px 30px -12px rgba(245, 158, 11, 0.28);
+    }
+
+    .menu-item.has-qty {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, var(--surface-elevated) 100%);
+      box-shadow: inset 4px 0 0 var(--amber), var(--shadow-card);
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-featured {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #140c02;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .item-desc {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .item-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.03em;
+      color: var(--amber-bright);
+      min-width: 62px;
+      text-align: right;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: #0d0b0a;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .qty-btn.add {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber-bright);
+    }
+
+    .qty-btn.add:hover {
+      background: var(--amber);
+      color: var(--amber-ink);
+    }
+
+    .qty-btn.minus:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .qty-value {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pie de página */
+    .footer-card {
+      background: linear-gradient(135deg, #1a1512 0%, #120f0d 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-card strong {
+      color: #fff;
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    /* Barra flotante */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 720px;
+      background: rgba(20, 17, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fff;
+      border-radius: 22px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      z-index: 100;
+    }
+
+    .cart-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cart-total {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.03em;
+      color: var(--amber-bright);
+      line-height: 1;
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-clear {
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6d3d1;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+    }
+
+    .btn-order {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: var(--amber-ink);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-amber);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 3, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #171412;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 470px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      color: var(--ink);
+    }
+
+    .modal h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--amber-bright);
+      line-height: 1;
+    }
+
+    .modal-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .order-summary {
+      max-height: 220px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: #e7e5e4;
+    }
+
+    .summary-total {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.03em;
+      color: var(--amber-bright);
+    }
+
+    .modal label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .modal textarea {
+      width: 100%;
+      background: #0e0c0b;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink);
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-bottom: 18px;
+    }
+
+    .modal textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #26211e;
+      color: #e7e5e4;
+      border: 1px solid var(--border-strong) !important;
+    }
+
+    .btn-send {
+      background: var(--whatsapp);
+      color: #052e16;
+    }
+
+    @media (max-width: 560px) {
+      .carousel-slide {
+        height: 340px;
+        padding: 16px;
+      }
+
+      .slide-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+      }
+
+      .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .item-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .item-price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="tag-open">Delivery a domicilio</div>
+          <h1 class="title">El Sabor de <span>SG</span></h1>
+          <p class="subtitle">Burgers, milanesas y papas al momento</p>
+        </div>
+        <div class="sg-stamp" aria-hidden="true">
+          <small>Sabor</small>
+          <strong>SG</strong>
+        </div>
+      </div>
+
+      <div class="hero-bar">
+        <span>Elegí tus platos con <strong>− / +</strong> y enviá el pedido por WhatsApp.</span>
+        <a class="phone-pill" href="tel:091296379">📞 091 296 379</a>
+      </div>
+    </header>
+
+    <!-- ================= CARRUSEL DE PLATOS ================= -->
+    <section class="carousel-section" aria-label="Platos destacados">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">✨</span>
+          <h2 class="section-title">Destacados</h2>
+        </div>
+        <span class="section-note">Deslizá o tocá +</span>
+      </div>
+
+      <div class="carousel-shell" id="carousel-shell">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carousel-track"></div>
+        </div>
+        <button class="carousel-btn prev" id="carousel-prev" type="button" aria-label="Anterior">‹</button>
+        <button class="carousel-btn next" id="carousel-next" type="button" aria-label="Siguiente">›</button>
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Diapositivas"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="main-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🔥</span>
+          <h2 class="section-title" id="main-heading">Carta Principal</h2>
+        </div>
+        <span class="section-note">Precios en $</span>
+      </div>
+      <div class="menu-list" id="main-menu"></div>
+    </section>
+
+    <section class="section" aria-labelledby="kids-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">⭐</span>
+          <h2 class="section-title" id="kids-heading">Menú Infantil</h2>
+        </div>
+        <span class="section-note">Clásicos</span>
+      </div>
+      <div class="menu-list" id="kids-menu"></div>
+    </section>
+
+    <footer class="footer-card">
+      <div>
+        <strong>Pedidos y consultas directas</strong>
+        WhatsApp y teléfono: 091 296 379
+      </div>
+      <span>El Sabor de SG · Hecho al momento</span>
+    </footer>
+  </div>
+
+  <!-- Barra flotante -->
+  <div class="cart-bar" role="region" aria-label="Resumen de pedido">
+    <div class="cart-info">
+      <span class="cart-count" id="cart-count">0 productos seleccionados</span>
+      <span class="cart-total" id="cart-total">Total: $0</span>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="btn-clear" type="button">Vaciar</button>
+      <button class="btn-order" id="btn-open-modal" type="button">Revisar pedido</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modal-title">Tu Pedido</h3>
+      <p class="modal-subtitle">Revisá las cantidades y agregá tu dirección antes de enviar.</p>
+      <div class="order-summary" id="order-summary"></div>
+      <label for="order-notes">Dirección, barrio o aclaraciones</label>
+      <textarea id="order-notes" rows="2" placeholder="Ej: Calle y número, apto, sin cebolla..."></textarea>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="btn-close-modal" type="button">Volver</button>
+        <button class="btn-send" id="btn-send-wa" type="button">Enviar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mainMenuItems = [
+      { id: 1, name: "Mila al pan de carne picada", desc: "Lechuga, tomate, mayonesa y huevo", price: 190 },
+      { id: 2, name: "Mila de pollo al pan", desc: "Lechuga, tomate, mayonesa y huevo", price: 230 },
+      { id: 3, name: "Supremo", desc: "Doble pancho, mayonesa, ketchup, lechuga, salsa criolla, muzza y granos", price: 320 },
+      { id: 4, name: "Supremo Búnker", desc: "Doble pancho, mayonesa, ketchup, lechuga, salsa criolla, muzza, panceta, huevo y papas pay", price: 420 },
+      { id: 5, name: "Papas fritas Sabrocitas", desc: "Con queso cheddar, panceta y huevo", price: 270 },
+      { id: 6, name: "Papas fritas", desc: "Porción clásica", price: 160 },
+      { id: 7, name: "Mila al pan más papas fritas", desc: "Combo con guarnición", price: 270 },
+      { id: 8, name: "Napolitana + guarnición", desc: "Plato principal con acompañamiento", price: 490 },
+      { id: 9, name: "Box Sabrocitos (Mila picada)", desc: "Aros de cebolla, nuggets, fritas, noisettes, croquetas y aderezos", price: 720, highlight: true }
+    ];
+
+    const kidsMenuItems = [
+      { id: 10, name: "Hamburguesas + papas fritas", desc: "Menú infantil", price: 200 },
+      { id: 11, name: "Pancho + papas fritas", desc: "Menú infantil", price: 200 },
+      { id: 12, name: "Nuggets + papas fritas", desc: "Menú infantil", price: 200 }
+    ];
+
+    // Platos del carrusel con palabras grandes + imágenes
+    const featuredDishes = [
+      {
+        id: 9,
+        word: "BOX <span>SABROCITOS</span>",
+        kicker: "🔥 Para compartir",
+        desc: "Mila picada, aros de cebolla, nuggets, fritas, noisettes, croquetas y aderezos",
+        price: 720,
+        image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 4,
+        word: "SUPREMO <span>BÚNKER</span>",
+        kicker: "🍔 El más pedido",
+        desc: "Doble pancho, muzza, panceta, huevo y papas pay",
+        price: 420,
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 5,
+        word: "PAPAS <span>SABROCITAS</span>",
+        kicker: "🧀 Cheddar & panceta",
+        desc: "Papas fritas con queso cheddar, panceta y huevo",
+        price: 270,
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 1,
+        word: "MILA <span>AL PAN</span>",
+        kicker: "🥩 Carne picada",
+        desc: "Con lechuga, tomate, mayonesa y huevo",
+        price: 190,
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 8,
+        word: "NAPOLITANA <span>+ GUARNICIÓN</span>",
+        kicker: "🍽️ Plato principal",
+        desc: "Con acompañamiento a elección",
+        price: 490,
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    const WHATSAPP_NUMBER = "59891296379";
+    const cart = {};
+
+    // Referencias carrusel
+    const track = document.getElementById("carousel-track");
+    const dotsContainer = document.getElementById("carousel-dots");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const carouselShell = document.getElementById("carousel-shell");
+
+    let currentSlide = 0;
+    let autoplayTimer = null;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function renderCarousel() {
+      track.innerHTML = "";
+      dotsContainer.innerHTML = "";
+
+      featuredDishes.forEach((dish, index) => {
+        const slide = document.createElement("div");
+        slide.className = `carousel-slide ${index === 0 ? "active" : ""}`;
+        slide.innerHTML = `
+          <img class="slide-img" src="${dish.image}" alt="${dish.word.replace(/<[^>]+>/g, "")}" loading="lazy">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-text">
+              <span class="slide-kicker">${dish.kicker}</span>
+              <div class="slide-word">${dish.word}</div>
+              <p class="slide-desc">${dish.desc}</p>
+            </div>
+            <div class="slide-actions">
+              <span class="slide-price">$${dish.price}</span>
+              <button class="slide-add-btn" type="button">+ Agregar</button>
+            </div>
+          </div>
+        `;
+
+        slide.querySelector(".slide-add-btn").addEventListener("click", () => {
+          const item = [...mainMenuItems, ...kidsMenuItems].find(i => i.id === dish.id);
+          if (item) {
+            changeQty(item, 1);
+            const btn = slide.querySelector(".slide-add-btn");
+            btn.textContent = "✓ Agregado";
+            setTimeout(() => { btn.textContent = "+ Agregar"; }, 900);
+          }
+        });
+
+        track.appendChild(slide);
+
+        // Punto indicador
+        const dot = document.createElement("button");
+        dot.className = `dot ${index === 0 ? "active" : ""}`;
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Ir al plato ${index + 1}`);
+        dot.addEventListener("click", () => {
+          goToSlide(index);
+          resetAutoplay();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function goToSlide(index) {
+      const total = featuredDishes.length;
+      currentSlide = (index + total) % total;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      document.querySelectorAll(".carousel-slide").forEach((s, i) => {
+        s.classList.toggle("active", i === currentSlide);
+      });
+      document.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(nextSlide, 4200);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+    }
+
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
+    prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
+
+    carouselShell.addEventListener("mouseenter", stopAutoplay);
+    carouselShell.addEventListener("mouseleave", startAutoplay);
+
+    // Soporte táctil (swipe)
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoplay();
+    }, { passive: true });
+
+    track.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      startAutoplay();
+    }, { passive: true });
+
+    // ================= MENÚ Y CARRITO =================
+    function renderMenu(items, containerId) {
+      const container = document.getElementById(containerId);
+      items.forEach(item => {
+        const el = document.createElement("article");
+        el.className = `menu-item ${item.highlight ? "highlight" : ""}`;
+        el.dataset.id = item.id;
+
+        el.innerHTML = `
+          <div class="item-info">
+            <div class="item-title-row">
+              <h3 class="item-name">${item.name}</h3>
+              ${item.highlight ? `<span class="badge-featured">🔥 Top ventas</span>` : ""}
+            </div>
+            <p class="item-desc">${item.desc}</p>
+          </div>
+          <div class="item-controls">
+            <span class="item-price">$${item.price}</span>
+            <div class="qty-control" aria-label="Cantidad de ${item.name}">
+              <button class="qty-btn minus" type="button" aria-label="Restar ${item.name}">−</button>
+              <span class="qty-value" data-qty>0</span>
+              <button class="qty-btn add" type="button" aria-label="Sumar ${item.name}">+</button>
+            </div>
+          </div>
+        `;
+
+        el.querySelector(".add").addEventListener("click", () => changeQty(item, 1));
+        el.querySelector(".minus").addEventListener("click", () => changeQty(item, -1));
+        container.appendChild(el);
+      });
+    }
+
+    function changeQty(item, delta) {
+      const current = cart[item.id]?.qty || 0;
+      const next = Math.max(0, current + delta);
+
+      if (next === 0) {
+        delete cart[item.id];
+      } else {
+        cart[item.id] = { item, qty: next };
+      }
+
+      syncItemUI(item.id, next);
+      updateCartUI();
+    }
+
+    function syncItemUI(id, qty) {
+      const el = document.querySelector(`.menu-item[data-id="${id}"]`);
+      if (!el) return;
+      el.querySelector("[data-qty]").textContent = qty;
+      el.classList.toggle("has-qty", qty > 0);
+    }
+
+    function updateCartUI() {
+      const entries = Object.values(cart);
+      const totalItems = entries.reduce((acc, c) => acc + c.qty, 0);
+      const totalPrice = entries.reduce((acc, c) => acc + c.item.price * c.qty, 0);
+
+      document.getElementById("cart-count").textContent =
+        totalItems === 0
+          ? "0 productos seleccionados"
+          : `${totalItems} ${totalItems === 1 ? "producto seleccionado" : "productos seleccionados"}`;
+
+      document.getElementById("cart-total").textContent = `Total: $${totalPrice}`;
+    }
+
+    function clearCart() {
+      Object.keys(cart).forEach(id => {
+        delete cart[id];
+        syncItemUI(id, 0);
+      });
+      updateCartUI();
+    }
+
+    document.getElementById("btn-clear").addEventListener("click", clearCart);
+
+    const modalOverlay = document.getElementById("modal-overlay");
+    const orderSummary = document.getElementById("order-summary");
+    const orderNotes = document.getElementById("order-notes");
+
+    document.getElementById("btn-open-modal").addEventListener("click", () => {
+      const entries = Object.values(cart);
+      if (entries.length === 0) {
+        alert("Agregá al menos un producto antes de revisar el pedido.");
+        return;
+      }
+
+      let total = 0;
+      const rows = entries.map(({ item, qty }) => {
+        const subtotal = item.price * qty;
+        total += subtotal;
+        return `<div class="summary-row"><span>${qty} × ${item.name}</span><strong>$${subtotal}</strong></div>`;
+      }).join("");
+
+      orderSummary.innerHTML = `
+        ${rows}
+        <div class="summary-total"><span>Total</span><span>$${total}</span></div>
+      `;
+
+      modalOverlay.classList.add("active");
+    });
+
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      modalOverlay.classList.remove("active");
+    });
+
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove("active");
+    });
+
+    document.getElementById("btn-send-wa").addEventListener("click", () => {
+      const entries = Object.values(cart);
+      if (entries.length === 0) return;
+
+      let total = 0;
+      let message = "*Pedido — El Sabor de SG*\n\n";
+
+      entries.forEach(({ item, qty }) => {
+        const subtotal = item.price * qty;
+        total += subtotal;
+        message += `• ${qty}x ${item.name} — $${subtotal}\n`;
+      });
+
+      message += `\n*Total: $${total}*`;
+
+      const notes = orderNotes.value.trim();
+      if (notes) {
+        message += `\n\nDirección / notas: ${notes}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+      modalOverlay.classList.remove("active");
+    });
+
+    renderCarousel();
+    renderMenu(mainMenuItems, "main-menu");
+    renderMenu(kidsMenuItems, "kids-menu");
+    updateCartUI();
+    startAutoplay();
+  </script>
+</body>
+</html>
