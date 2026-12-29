@@ -6,17 +6,17 @@
   <title>El Sabor de SG — Carta y Pedidos</title>
 
   <!-- ===== IMAGEN Y DATOS DEL ENLACE AL COMPARTIR ===== -->
-  <meta name="description" content="Burgers, milanesas y papas al momento. Hacé tu pedido a domicilio o retiro por WhatsApp al 091 296 379.">
+  <meta name="description" content="Burgers, milanesas, panchos y menú diario al mediodía. Hacé tu pedido a domicilio o retiro por WhatsApp al 091 296 379.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="El Sabor de SG — Carta y Pedidos">
-  <meta property="og:description" content="Burgers, milanesas y papas al momento. Delivery o retiro. Pedidos al 091 296 379.">
+  <meta property="og:description" content="Milanesas, Supremo Búnker, Papas Sabrocitas, Pancho y Menú diario al mediodía $230. Pedidos al 091 296 379.">
   <meta property="og:image" content="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
   <meta property="og:image:secure_url" content="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="El Sabor de SG">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="El Sabor de SG — Carta y Pedidos">
-  <meta name="twitter:description" content="Burgers, milanesas y papas al momento. Delivery o retiro. Pedidos al 091 296 379.">
+  <meta name="twitter:description" content="Milanesas, Supremo Búnker, Papas Sabrocitas, Pancho y Menú diario al mediodía $230. Pedidos al 091 296 379.">
   <meta name="twitter:image" content="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
 
   <!-- ===== FAVICON E ICONO DE APP ===== -->
@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
   <link rel="mask-icon" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" color="#f59e0b">
 
-  <!-- Precarga de la imagen para que aparezca rápido -->
+  <!-- Precarga de imagen -->
   <link rel="preload" as="image" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,7 +154,6 @@
       font-weight: 500;
     }
 
-    /* Sello circular con la imagen de la marca */
     .sg-stamp {
       width: 84px;
       height: 84px;
@@ -206,6 +205,74 @@
     .phone-pill:hover {
       background: rgba(245, 158, 11, 0.2);
       transform: translateY(-1px);
+    }
+
+    /* ====== MENÚ DIARIO DESTACADO ====== */
+    .daily-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, #1c1511 70%);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    .daily-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .daily-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber-bright);
+    }
+
+    .daily-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .daily-desc {
+      font-size: 0.85rem;
+      color: #d6d3d1;
+    }
+
+    .daily-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .daily-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.3rem;
+      color: var(--amber-bright);
+      line-height: 1;
+    }
+
+    .daily-add-btn {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: var(--amber-ink);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-amber);
     }
 
     /* ====== CARRUSEL ====== */
@@ -901,6 +968,7 @@
       .seg-btn { font-size: 0.76rem; padding: 9px 5px; }
       .sg-stamp { width: 68px; height: 68px; }
       .footer-logo { width: 44px; height: 44px; }
+      .daily-action { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
@@ -912,7 +980,7 @@
         <div>
           <div class="tag-open">Delivery y retiro</div>
           <h1 class="title">El Sabor de <span>SG</span></h1>
-          <p class="subtitle">Burgers, milanesas y papas al momento</p>
+          <p class="subtitle">Te ofrece a domicilio · Milanesas, panchos y papas</p>
         </div>
         <div class="sg-stamp" aria-hidden="true">
           <img src="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" alt="El Sabor de SG">
@@ -925,6 +993,20 @@
       </div>
     </header>
 
+    <!-- ====== MENÚ DIARIO AL MEDIODÍA ====== -->
+    <section class="daily-banner" aria-label="Menú diario al mediodía">
+      <div class="daily-info">
+        <span class="daily-kicker">☀️ Almuerzo</span>
+        <h2 class="daily-title">Menú diario al mediodía</h2>
+        <p class="daily-desc">Variado todos los días</p>
+      </div>
+      <div class="daily-action">
+        <span class="daily-price">$230</span>
+        <button class="daily-add-btn" id="btn-add-daily" type="button">+ Agregar al pedido</button>
+      </div>
+    </section>
+
+    <!-- ====== CARRUSEL ====== -->
     <section class="carousel-section" aria-label="Platos destacados">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -950,7 +1032,7 @@
           <span class="section-icon">🔥</span>
           <h2 class="section-title" id="main-heading">Carta Principal</h2>
         </div>
-        <span class="section-note">Precios en $</span>
+        <span class="section-note">NO TE QUEDES SIN PROBAR 😍</span>
       </div>
       <div class="menu-list" id="main-menu"></div>
     </section>
@@ -970,8 +1052,8 @@
       <div class="footer-brand">
         <img class="footer-logo" src="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" alt="El Sabor de SG">
         <div>
-          <strong>Pedidos y consultas directas</strong>
-          WhatsApp y teléfono: 091 296 379
+          <strong>Pedidos al 091296379</strong>
+          Delivery a domicilio · Menú diario al mediodía
         </div>
       </div>
       <span>El Sabor de SG · Hecho al momento</span>
@@ -1041,16 +1123,19 @@
   <script>
     const BRAND_IMAGE = "https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg";
 
+    // Carta actualizada con la información del nuevo folleto
     const mainMenuItems = [
-      { id: 1, name: "Mila al pan de carne picada", desc: "Lechuga, tomate, mayonesa y huevo", price: 190 },
-      { id: 2, name: "Mila de pollo al pan", desc: "Lechuga, tomate, mayonesa y huevo", price: 230 },
-      { id: 3, name: "Supremo", desc: "Doble pancho, mayonesa, ketchup, lechuga, salsa criolla, muzza y granos", price: 320 },
-      { id: 4, name: "Supremo Búnker", desc: "Doble pancho, mayonesa, ketchup, lechuga, salsa criolla, muzza, panceta, huevo y papas pay", price: 420 },
-      { id: 5, name: "Papas fritas Sabrocitas", desc: "Con queso cheddar, panceta y huevo", price: 270 },
+      { id: 1, name: "Mila al pan de carne picada", desc: "Lechuga, tomate, mayo y huevo", price: 180 },
+      { id: 2, name: "Mila de pollo al pan", desc: "Lechuga, tomate, mayo y huevo", price: 220 },
+      { id: 3, name: "Supremo", desc: "Doble pancho, mayo, ketchup, lechuga, salsa criolla, muzza y granos", price: 290 },
+      { id: 4, name: "Supremo Búnker", desc: "Doble pancho, mayo, ketchup, lechuga, salsa criolla, muzza, granos, panceta y huevo, papas pay", price: 390, highlight: true },
+      { id: 5, name: "Papas Fritas SABROCITAS", desc: "Con queso cheddar, panceta y huevo", price: 250 },
+      { id: 13, name: "Pancho", desc: "Mayo, Ketchup, Papas Pay", price: 100 },
+      { id: 14, name: "Menú diario al mediodía", desc: "Variado todos los días", price: 230, highlight: true },
       { id: 6, name: "Papas fritas", desc: "Porción clásica", price: 160 },
       { id: 7, name: "Mila al pan más papas fritas", desc: "Combo con guarnición", price: 270 },
       { id: 8, name: "Napolitana + guarnición", desc: "Plato principal con acompañamiento", price: 490 },
-      { id: 9, name: "Box Sabrocitos (Mila picada)", desc: "Aros de cebolla, nuggets, fritas, noisettes, croquetas y aderezos", price: 720, highlight: true }
+      { id: 9, name: "Box Sabrocitos (Mila picada)", desc: "Aros de cebolla, nuggets, fritas, noisettes, croquetas y aderezos", price: 720 }
     ];
 
     const kidsMenuItems = [
@@ -1063,26 +1148,26 @@
       {
         id: 0,
         word: "EL SABOR <span>DE SG</span>",
-        kicker: "🔥 Delivery y retiro",
-        desc: "Burgers, milanesas, papas y mucho más al momento",
+        kicker: "🔥 Te ofrece a domicilio",
+        desc: "Milanesas, panchos, papas y menú diario al mediodía",
         price: null,
         image: BRAND_IMAGE,
         brand: true
       },
       {
-        id: 9,
-        word: "BOX <span>SABROCITOS</span>",
-        kicker: "🔥 Para compartir",
-        desc: "Mila picada, aros de cebolla, nuggets, fritas, noisettes, croquetas y aderezos",
-        price: 720,
-        image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1000&q=80"
+        id: 14,
+        word: "MENÚ <span>DEL DÍA</span>",
+        kicker: "☀️ Al mediodía",
+        desc: "Variado todos los días — $230",
+        price: 230,
+        image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80"
       },
       {
         id: 4,
         word: "SUPREMO <span>BÚNKER</span>",
-        kicker: "🍔 El más pedido",
-        desc: "Doble pancho, muzza, panceta, huevo y papas pay",
-        price: 420,
+        kicker: "🍔 El más completo",
+        desc: "Doble pancho, muzza, granos, panceta, huevo y papas pay",
+        price: 390,
         image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80"
       },
       {
@@ -1090,24 +1175,24 @@
         word: "PAPAS <span>SABROCITAS</span>",
         kicker: "🧀 Cheddar & panceta",
         desc: "Papas fritas con queso cheddar, panceta y huevo",
-        price: 270,
+        price: 250,
         image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80"
       },
       {
         id: 1,
         word: "MILA <span>AL PAN</span>",
         kicker: "🥩 Carne picada",
-        desc: "Con lechuga, tomate, mayonesa y huevo",
-        price: 190,
+        desc: "Con lechuga, tomate, mayo y huevo",
+        price: 180,
         image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1000&q=80"
       },
       {
-        id: 8,
-        word: "NAPOLITANA <span>+ GUARNICIÓN</span>",
-        kicker: "🍽️ Plato principal",
-        desc: "Con acompañamiento a elección",
-        price: 490,
-        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=80"
+        id: 13,
+        word: "PANCHO <span>CLÁSICO</span>",
+        kicker: "🌭 Con papas pay",
+        desc: "Mayo, Ketchup y Papas Pay",
+        price: 100,
+        image: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1000&q=80"
       }
     ];
 
@@ -1122,6 +1207,8 @@
       transferencia: "Transferencia",
       mercadopago: "Mercado Pago"
     };
+
+    const ALL_ITEMS = [...mainMenuItems, ...kidsMenuItems];
 
     /* ===== CARRUSEL ===== */
     const track = document.getElementById("carousel-track");
@@ -1165,7 +1252,7 @@
 
         if (!dish.brand) {
           slide.querySelector(".slide-add-btn").addEventListener("click", () => {
-            const item = [...mainMenuItems, ...kidsMenuItems].find(i => i.id === dish.id);
+            const item = ALL_ITEMS.find(i => i.id === dish.id);
             if (item) {
               changeQty(item, 1);
               const btn = slide.querySelector(".slide-add-btn");
@@ -1252,7 +1339,8 @@
           <div class="item-info">
             <div class="item-title-row">
               <h3 class="item-name">${item.name}</h3>
-              ${item.highlight ? `<span class="badge-featured">🔥 Top ventas</span>` : ""}
+              ${item.id === 4 ? `<span class="badge-featured">🔥 Top ventas</span>` : ""}
+              ${item.id === 14 ? `<span class="badge-featured">☀️ Mediodía</span>` : ""}
             </div>
             <p class="item-desc">${item.desc}</p>
           </div>
@@ -1315,6 +1403,16 @@
     }
 
     document.getElementById("btn-clear").addEventListener("click", clearCart);
+
+    // Botón rápido del banner Menú Diario
+    document.getElementById("btn-add-daily").addEventListener("click", (e) => {
+      const dailyItem = ALL_ITEMS.find(i => i.id === 14);
+      if (!dailyItem) return;
+      changeQty(dailyItem, 1);
+      const btn = e.currentTarget;
+      btn.textContent = "✓ Agregado";
+      setTimeout(() => { btn.textContent = "+ Agregar al pedido"; }, 900);
+    });
 
     /* ===== MODAL ===== */
     const modalOverlay = document.getElementById("modal-overlay");
@@ -1433,15 +1531,9 @@
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
-      closeModal();
-    });
-
-    /* ===== INIT ===== */
+      closeModal(); });
     renderCarousel();
     renderMenu(mainMenuItems, "main-menu");
     renderMenu(kidsMenuItems, "kids-menu");
     updateCartUI();
-    startAutoplay();
-  </script>
-</body>
-</html>
+    startAutoplay();</script></body></html>
