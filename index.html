@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Sabor de SG — Brasa & Delivery</title>
+  <title>El Sabor de SG — Carta y Pedidos</title>
+
+  <!-- ===== IMAGEN Y DATOS DEL ENLACE AL COMPARTIR ===== -->
+  <meta name="description" content="Burgers, milanesas y papas al momento. Hacé tu pedido a domicilio por WhatsApp al 091 296 379.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="El Sabor de SG — Carta y Pedidos">
+  <meta property="og:description" content="Burgers, milanesas y papas al momento. Pedidos a domicilio al 091 296 379.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamburguesa de El Sabor de SG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="El Sabor de SG — Carta y Pedidos">
+  <meta name="twitter:description" content="Burgers, milanesas y papas al momento. Pedidos a domicilio al 091 296 379.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&h=630&q=80">
+
+  <!-- Favicon con imagen (emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -348,7 +366,6 @@
       transform: scale(0.96);
     }
 
-    /* Flechas */
     .carousel-btn {
       position: absolute;
       top: 50%;
@@ -379,7 +396,6 @@
     .carousel-btn.prev { left: 12px; }
     .carousel-btn.next { right: 12px; }
 
-    /* Puntos indicadores */
     .carousel-dots {
       position: absolute;
       bottom: 12px;
@@ -450,7 +466,6 @@
       gap: 10px;
     }
 
-    /* Tarjetas de platos */
     .menu-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -589,7 +604,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Pie de página */
     .footer-card {
       background: linear-gradient(135deg, #1a1512 0%, #120f0d 100%);
       border: 1px solid var(--border);
@@ -610,7 +624,6 @@
       font-size: 0.98rem;
     }
 
-    /* Barra flotante */
     .cart-bar {
       position: fixed;
       bottom: 16px;
@@ -685,7 +698,6 @@
       box-shadow: var(--shadow-amber);
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -867,7 +879,6 @@
       </div>
     </header>
 
-    <!-- ================= CARRUSEL DE PLATOS ================= -->
     <section class="carousel-section" aria-label="Platos destacados">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -918,7 +929,6 @@
     </footer>
   </div>
 
-  <!-- Barra flotante -->
   <div class="cart-bar" role="region" aria-label="Resumen de pedido">
     <div class="cart-info">
       <span class="cart-count" id="cart-count">0 productos seleccionados</span>
@@ -930,7 +940,6 @@
     </div>
   </div>
 
-  <!-- Modal -->
   <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal">
       <h3 id="modal-title">Tu Pedido</h3>
@@ -964,7 +973,6 @@
       { id: 12, name: "Nuggets + papas fritas", desc: "Menú infantil", price: 200 }
     ];
 
-    // Platos del carrusel con palabras grandes + imágenes
     const featuredDishes = [
       {
         id: 9,
@@ -1011,7 +1019,6 @@
     const WHATSAPP_NUMBER = "59891296379";
     const cart = {};
 
-    // Referencias carrusel
     const track = document.getElementById("carousel-track");
     const dotsContainer = document.getElementById("carousel-dots");
     const prevBtn = document.getElementById("carousel-prev");
@@ -1058,7 +1065,6 @@
 
         track.appendChild(slide);
 
-        // Punto indicador
         const dot = document.createElement("button");
         dot.className = `dot ${index === 0 ? "active" : ""}`;
         dot.type = "button";
@@ -1107,7 +1113,6 @@
     carouselShell.addEventListener("mouseenter", stopAutoplay);
     carouselShell.addEventListener("mouseleave", startAutoplay);
 
-    // Soporte táctil (swipe)
     track.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
       stopAutoplay();
@@ -1123,7 +1128,6 @@
       startAutoplay();
     }, { passive: true });
 
-    // ================= MENÚ Y CARRITO =================
     function renderMenu(items, containerId) {
       const container = document.getElementById(containerId);
       items.forEach(item => {
