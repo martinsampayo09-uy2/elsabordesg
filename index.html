@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Sabor de SG — Carta y Pedidos</title>
+  <title>El Sabor de SG</title>
 
-  <!-- ===== DATOS BÁSICOS ===== -->
   <meta name="description" content="Burgers, milanesas, panchos y menú diario al mediodía. Hacé tu pedido a domicilio o retiro por WhatsApp al 091 296 379.">
   <meta name="theme-color" content="#0c0a09">
 
   <link rel="canonical" href="https://elsabordesg.vercel.app/">
   <meta property="og:url" content="https://elsabordesg.vercel.app/">
 
-  <!-- ===== VISTA PREVIA AL COMPARTIR (WHATSAPP / FACEBOOK / TWITTER) ===== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="El Sabor de SG">
   <meta property="og:title" content="El Sabor de SG — Carta y Pedidos">
@@ -31,11 +29,8 @@
   <meta name="twitter:image" content="https://images.weserv.nl/?url=https%3A%2F%2Fi.ibb.co%2FqMk1Vnfy%2FFB-IMG-1798518647350.jpg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg&amp;q=82">
   <meta name="twitter:image:alt" content="El Sabor de SG">
 
-  <!-- ===== FAVICON E ICONO DE APP ===== -->
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg?v=2">
   <link rel="apple-touch-icon" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
-
-  <!-- ===== DATOS ESTRUCTURADOS (GOOGLE) ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -207,18 +202,20 @@
     .menu-item {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-width: 0; overflow: hidden;
     }
+    .menu-item > div:first-child { min-width: 0; }
     .menu-item.highlight { background: linear-gradient(135deg, rgba(245,158,11,0.14) 0%, #1c1612 65%); border-color: rgba(245,158,11,0.55); }
     .menu-item.has-qty { border-color: var(--amber); box-shadow: inset 4px 0 0 var(--amber), var(--shadow-card); }
     .item-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .item-name { font-weight: 700; font-size: 1.02rem; color: #fff; }
+    .item-name { font-weight: 700; font-size: 1.02rem; color: #fff; overflow-wrap: anywhere; }
     .badge-featured { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: #140c02; background: linear-gradient(90deg, #fbbf24, #f59e0b); padding: 2px 9px; border-radius: 999px; }
-    .item-desc { margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
-    .item-controls { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--amber-bright); min-width: 62px; text-align: right; }
+    .item-desc { margin-top: 4px; font-size: 0.86rem; color: var(--muted); overflow-wrap: anywhere; }
+    .item-controls { display: flex; align-items: center; gap: 14px; flex-shrink: 0; min-width: 0; }
+    .item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--amber-bright); min-width: 62px; text-align: right; line-height: 1; }
 
-    .qty-control { display: inline-flex; align-items: center; background: #0d0b0a; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
-    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; color: var(--ink); font-weight: 800; cursor: pointer; }
+    .qty-control { display: inline-flex; align-items: center; background: #0d0b0a; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; color: var(--ink); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .qty-btn.add { background: rgba(245,158,11,0.16); color: var(--amber-bright); }
     .qty-value { min-width: 24px; text-align: center; font-size: 0.92rem; font-weight: 800; color: #fff; }
 
@@ -271,8 +268,14 @@
 
     @media (max-width: 640px) {
       .menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .menu-item { flex-direction: column; align-items: stretch; padding: 12px; }
-      .item-controls { width: 100%; justify-content: space-between; margin-top: auto; }
+      .menu-item { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; }
+      .item-name { font-size: 0.95rem; }
+      .item-desc { font-size: 0.8rem; }
+      .item-controls { width: 100%; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
+      .item-price { min-width: 0; text-align: left; font-size: 1.35rem; flex: 0 1 auto; }
+      .qty-control { padding: 2px; gap: 1px; }
+      .qty-btn { width: 25px; height: 25px; font-size: 0.95rem; }
+      .qty-value { min-width: 18px; font-size: 0.84rem; }
       .slide-actions { width: 100%; justify-content: space-between; }
     }
   </style>
@@ -282,9 +285,8 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <div class="tag-open">Delivery y retiro</div>
           <h1 class="title">El Sabor de <span>SG</span></h1>
-          <p class="subtitle">Te ofrece a domicilio · Milanesas, panchos y papas</p>
+          <p class="subtitle">Te ofrece a domicilio · Un amplio menu de la web al whatsap</p>
         </div>
         <div class="sg-stamp" aria-hidden="true">
           <img src="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" alt="El Sabor de SG">
@@ -292,14 +294,12 @@
       </div>
 
       <div class="hero-bar">
-        <span>Elegí tus platos con <strong>− / +</strong> y enviá el pedido por WhatsApp.</span>
         <a class="phone-pill" href="tel:+59891296379">📞 091 296 379</a>
       </div>
     </header>
 
     <section class="daily-banner" aria-label="Menú diario al mediodía">
       <div>
-        <span class="daily-kicker">☀️ Almuerzo</span>
         <h2 class="daily-title">Menú diario al mediodía</h2>
         <p class="daily-desc">Variado todos los días</p>
       </div>
@@ -331,12 +331,12 @@
     <section class="section" aria-labelledby="main-heading">
       <div class="section-header">
         <div class="section-title-wrap">
-          <span>🔥</span>
+          <span>🥙</span>
           <h2 class="section-title" id="main-heading">Carta Principal</h2>
         </div>
-        <span class="section-note">NO TE QUEDES SIN PROBAR 😍</span>
+<span class="section-note">WEB  EN  EDICION...</span>
       </div>
-      <div class="menu-list" id="main-menu"></div>
+ <div class="menu-list" id="main-menu"></div>
     </section>
 
     <section class="section" aria-labelledby="kids-heading">
