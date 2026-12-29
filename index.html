@@ -9,17 +9,16 @@
   <meta name="description" content="Burgers, milanesas, panchos y menú diario al mediodía. Hacé tu pedido a domicilio o retiro por WhatsApp al 091 296 379.">
   <meta name="theme-color" content="#0c0a09">
 
-  <!-- Cuando publiques, descomentá y cambiá TU-DOMINIO por el real -->
-  <!-- <link rel="canonical" href="https://TU-DOMINIO/"> -->
-  <!-- <meta property="og:url" content="https://TU-DOMINIO/"> -->
+  <!-- Reemplazá TU-URL-REAL por tu enlace publicado (ej. https://elsabordesg.vercel.app/ o tu .com) -->
+  <link rel="canonical" href="https://TU-URL-REAL/">
+  <meta property="og:url" content="https://TU-URL-REAL/">
 
-  <!-- ===== VISTA PREVIA AL COMPARTIR (WHATSAPP / FACEBOOK / TWITTER) ===== -->
+  <!-- ===== VISTA PREVIA AL COMPARTIR (WHATSAPP / FACEBOOK / MESSENGER) ===== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="El Sabor de SG">
   <meta property="og:title" content="El Sabor de SG — Carta y Pedidos">
   <meta property="og:description" content="Milanesas, Supremo Búnker, Papas Sabrocitas, Pancho y Menú diario al mediodía $230. Pedidos al 091 296 379.">
 
-  <!-- Imagen redimensionada a 1200x630 vía proxy para que WhatsApp la tome bien -->
   <meta property="og:image" content="https://images.weserv.nl/?url=https%3A%2F%2Fi.ibb.co%2FqMk1Vnfy%2FFB-IMG-1798518647350.jpg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg&amp;q=82">
   <meta property="og:image:secure_url" content="https://images.weserv.nl/?url=https%3A%2F%2Fi.ibb.co%2FqMk1Vnfy%2FFB-IMG-1798518647350.jpg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg&amp;q=82">
   <meta property="og:image:type" content="image/jpeg">
@@ -33,7 +32,6 @@
   <meta name="twitter:image" content="https://images.weserv.nl/?url=https%3A%2F%2Fi.ibb.co%2FqMk1Vnfy%2FFB-IMG-1798518647350.jpg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg&amp;q=82">
   <meta name="twitter:image:alt" content="El Sabor de SG">
 
-  <!-- Fallback para scrapers viejos -->
   <link rel="image_src" href="https://images.weserv.nl/?url=https%3A%2F%2Fi.ibb.co%2FqMk1Vnfy%2FFB-IMG-1798518647350.jpg&amp;w=1200&amp;h=630&amp;fit=cover&amp;output=jpg&amp;q=82">
 
   <!-- ===== FAVICON E ICONO DE APP ===== -->
@@ -42,15 +40,15 @@
   <link rel="apple-touch-icon" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg?v=2">
   <link rel="mask-icon" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" color="#f59e0b">
 
-  <!-- Precarga de imagen -->
   <link rel="preload" as="image" href="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg">
 
-  <!-- ===== DATOS ESTRUCTURADOS (GOOGLE / WHATSAPP) ===== -->
+  <!-- ===== DATOS ESTRUCTURADOS ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "El Sabor de SG",
+    "url": "https://TU-URL-REAL/",
     "description": "Milanesas, panchos, papas y menú diario al mediodía. Delivery y retiro.",
     "telephone": "+59891296379",
     "servesCuisine": ["Comida rápida", "Milanesas", "Panchos", "Hamburguesas"],
@@ -86,12 +84,7 @@
       --shadow-amber: 0 8px 28px -6px rgba(245, 158, 11, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -107,10 +100,8 @@
     }
 
     body.modal-open { overflow: hidden; }
-
     .page { width: 100%; max-width: 760px; margin: 0 auto; }
 
-    /* ====== HERO ====== */
     .hero {
       position: relative;
       background: linear-gradient(145deg, #1f1916 0%, #120f0d 100%);
@@ -125,47 +116,13 @@
     .hero::before {
       content: "";
       position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 200px;
-      height: 200px;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tag-open {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amber-bright);
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .tag-open::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--whatsapp);
-      box-shadow: 0 0 8px var(--whatsapp);
-    }
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
 
     .title {
       font-family: 'Bebas Neue', Impact, sans-serif;
@@ -177,851 +134,182 @@
     }
 
     .title span { color: var(--amber-bright); }
-
-    .subtitle {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.96rem;
-      font-weight: 500;
-    }
+    .subtitle { margin-top: 8px; color: var(--muted); font-size: 0.96rem; font-weight: 500; }
 
     .sg-stamp {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
       border: 3px solid var(--amber-bright);
       box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18), 0 8px 20px rgba(0, 0, 0, 0.6);
       transform: rotate(4deg);
       background: #140c02;
     }
 
-    .sg-stamp img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .sg-stamp img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .hero-bar {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      color: var(--muted);
-      position: relative;
-      z-index: 1;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.88rem; color: var(--muted); position: relative; z-index: 1;
     }
 
     .phone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--amber-bright);
-      font-weight: 800;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: inline-flex; align-items: center; gap: 8px; color: var(--amber-bright);
+      font-weight: 800; text-decoration: none; padding: 7px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .phone-pill:hover {
-      background: rgba(245, 158, 11, 0.2);
-      transform: translateY(-1px);
-    }
+    .phone-pill:hover { background: rgba(245, 158, 11, 0.2); transform: translateY(-1px); }
 
-    /* ====== MENÚ DIARIO ====== */
     .daily-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, #1c1511 70%);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: var(--radius-xl);
-      padding: 18px 20px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-card);
-      flex-wrap: wrap;
+      border: 1px solid rgba(251, 191, 36, 0.55); border-radius: var(--radius-xl);
+      padding: 18px 20px; margin-bottom: 24px; box-shadow: var(--shadow-card); flex-wrap: wrap;
     }
 
     .daily-info { display: flex; flex-direction: column; gap: 3px; }
-
-    .daily-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--amber-bright);
-    }
-
-    .daily-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 0.04em;
-      color: #fff;
-      line-height: 1;
-    }
-
+    .daily-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; color: #fff; line-height: 1; }
     .daily-desc { font-size: 0.85rem; color: #d6d3d1; }
-
     .daily-action { display: flex; align-items: center; gap: 12px; }
-
-    .daily-price {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.3rem;
-      color: var(--amber-bright);
-      line-height: 1;
-    }
+    .daily-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; color: var(--amber-bright); line-height: 1; }
 
     .daily-add-btn {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      color: var(--amber-ink);
-      border: none;
-      border-radius: 12px;
-      padding: 10px 15px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-amber);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); color: var(--amber-ink);
+      border: none; border-radius: 12px; padding: 10px 15px; font-family: inherit;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; box-shadow: var(--shadow-amber);
     }
 
-    /* ====== CARRUSEL ====== */
     .carousel-section { margin-bottom: 26px; }
-
-    .carousel-shell {
-      position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background: #120f0d;
-      box-shadow: var(--shadow-card);
-    }
-
+    .carousel-shell { position: relative; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid rgba(245, 158, 11, 0.35); background: #120f0d; box-shadow: var(--shadow-card); }
     .carousel-viewport { overflow: hidden; width: 100%; }
+    .carousel-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 
-    .carousel-track {
-      display: flex;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .carousel-slide {
-      min-width: 100%;
-      position: relative;
-      height: 310px;
-      display: flex;
-      align-items: flex-end;
-      padding: 22px;
-      background: #1a1411;
-      overflow: hidden;
-    }
-
-    .slide-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(1.08) contrast(1.05);
-      transform: scale(1.03);
-      transition: transform 4s ease;
-    }
-
+    .carousel-slide { min-width: 100%; position: relative; height: 310px; display: flex; align-items: flex-end; padding: 22px; background: #1a1411; overflow: hidden; }
+    .slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08) contrast(1.05); transform: scale(1.03); transition: transform 4s ease; }
     .carousel-slide.active .slide-img { transform: scale(1.1); }
 
     .slide-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background:
         linear-gradient(180deg, rgba(12, 10, 9, 0.15) 0%, rgba(12, 10, 9, 0.55) 45%, rgba(12, 10, 9, 0.96) 100%),
         linear-gradient(90deg, rgba(12, 10, 9, 0.78) 0%, transparent 65%);
     }
 
-    .slide-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
+    .slide-content { position: relative; z-index: 2; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .slide-text { max-width: 440px; }
 
     .slide-kicker {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--amber-bright);
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      backdrop-filter: blur(4px);
+      display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--amber-bright); background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.45); padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 6px; backdrop-filter: blur(4px);
     }
 
-    .slide-word {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.2rem, 7vw, 3.3rem);
-      line-height: 0.92;
-      letter-spacing: 0.04em;
-      color: #fff;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
-      text-transform: uppercase;
-    }
-
+    .slide-word { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 7vw, 3.3rem); line-height: 0.92; letter-spacing: 0.04em; color: #fff; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85); text-transform: uppercase; }
     .slide-word span { color: var(--amber-bright); }
+    .slide-desc { margin-top: 5px; font-size: 0.85rem; color: #e7e5e4; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
 
-    .slide-desc {
-      margin-top: 5px;
-      font-size: 0.85rem;
-      color: #e7e5e4;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-    }
+    .slide-actions { display: flex; align-items: center; gap: 10px; background: rgba(14, 12, 11, 0.78); border: 1px solid rgba(255, 255, 255, 0.12); padding: 8px 10px; border-radius: 16px; backdrop-filter: blur(8px); }
+    .slide-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; color: var(--amber-bright); line-height: 1; padding: 0 4px; }
 
-    .slide-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(14, 12, 11, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 10px;
-      border-radius: 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .slide-price {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.75rem;
-      color: var(--amber-bright);
-      line-height: 1;
-      padding: 0 4px;
-    }
-
-    .slide-add-btn {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      color: var(--amber-ink);
-      border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-amber);
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    .slide-add-btn:hover { filter: brightness(1.07); }
-    .slide-add-btn:active { transform: scale(0.96); }
+    .slide-add-btn { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); color: var(--amber-ink); border: none; border-radius: 11px; padding: 9px 14px; font-weight: 800; font-size: 0.86rem; cursor: pointer; box-shadow: var(--shadow-amber); }
 
     .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(12, 10, 9, 0.65);
-      color: #fff;
-      font-size: 1.2rem;
-      font-weight: 800;
-      cursor: pointer;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(6px);
-      transition: background 0.15s ease, border-color 0.15s ease;
+      position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+      border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(12, 10, 9, 0.65);
+      color: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; z-index: 5;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px);
     }
-
-    .carousel-btn:hover {
-      background: var(--amber);
-      color: var(--amber-ink);
-      border-color: var(--amber);
-    }
-
+    .carousel-btn:hover { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
     .carousel-btn.prev { left: 12px; }
     .carousel-btn.next { right: 12px; }
 
-    .carousel-dots {
-      position: absolute;
-      bottom: 12px;
-      right: 18px;
-      z-index: 5;
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.38);
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
-      padding: 0;
-    }
-
+    .carousel-dots { position: absolute; bottom: 12px; right: 18px; z-index: 5; display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.38); cursor: pointer; transition: width 0.25s ease, background 0.25s ease; padding: 0; }
     .dot.active { width: 24px; background: var(--amber-bright); }
 
-    /* ====== SECCIONES ====== */
     .section { margin-bottom: 28px; }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding: 0 4px;
-      gap: 8px;
-    }
-
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 4px; gap: 8px; }
     .section-title-wrap { display: flex; align-items: center; gap: 10px; }
-
     .section-icon { font-size: 1.25rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.85rem; letter-spacing: 0.05em; color: #fff; line-height: 1; }
+    .section-note { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
 
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.85rem;
-      letter-spacing: 0.05em;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .section-note {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--amber);
-    }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
 
     .menu-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.18s ease, background 0.18s ease;
-      box-shadow: var(--shadow-card);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      transition: border-color 0.18s ease, background 0.18s ease; box-shadow: var(--shadow-card);
     }
-
-    .menu-item:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-elevated);
-    }
-
-    .menu-item.highlight {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, #1c1612 65%);
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: 0 10px 30px -12px rgba(245, 158, 11, 0.28);
-    }
-
-    .menu-item.has-qty {
-      border-color: var(--amber);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, var(--surface-elevated) 100%);
-      box-shadow: inset 4px 0 0 var(--amber), var(--shadow-card);
-    }
+    .menu-item:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
+    .menu-item.highlight { background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, #1c1612 65%); border-color: rgba(245, 158, 11, 0.55); }
+    .menu-item.has-qty { border-color: var(--amber); background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, var(--surface-elevated) 100%); box-shadow: inset 4px 0 0 var(--amber), var(--shadow-card); }
 
     .item-info { flex: 1; min-width: 0; }
+    .item-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .item-name { font-weight: 700; font-size: 1.02rem; color: #fff; }
+    .badge-featured { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #140c02; background: linear-gradient(90deg, #fbbf24, #f59e0b); padding: 2px 9px; border-radius: 999px; }
+    .item-desc { margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
+    .item-controls { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--amber-bright); min-width: 62px; text-align: right; line-height: 1; font-variant-numeric: tabular-nums; }
 
-    .item-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .qty-control { display: inline-flex; align-items: center; background: #0d0b0a; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; color: var(--ink); font-weight: 800; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .qty-btn.add { background: rgba(245, 158, 11, 0.16); color: var(--amber-bright); }
+    .qty-value { min-width: 24px; text-align: center; font-size: 0.92rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 
-    .item-name {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: #fff;
-      letter-spacing: -0.01em;
-    }
-
-    .badge-featured {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #140c02;
-      background: linear-gradient(90deg, #fbbf24, #f59e0b);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .item-desc {
-      margin-top: 4px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .item-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .item-price {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.55rem;
-      letter-spacing: 0.03em;
-      color: var(--amber-bright);
-      min-width: 62px;
-      text-align: right;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .qty-control {
-      display: inline-flex;
-      align-items: center;
-      background: #0d0b0a;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 1.05rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .qty-btn:hover { background: var(--surface-hover); }
-
-    .qty-btn.add {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--amber-bright);
-    }
-
-    .qty-btn.add:hover {
-      background: var(--amber);
-      color: var(--amber-ink);
-    }
-
-    .qty-btn.minus:hover {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
-
-    .qty-value {
-      min-width: 24px;
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ====== FOOTER ====== */
-    .footer-card {
-      background: linear-gradient(135deg, #1a1512 0%, #120f0d 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
+    .footer-card { background: linear-gradient(135deg, #1a1512 0%, #120f0d 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-
-    .footer-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--amber-bright);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      flex-shrink: 0;
-    }
-
+    .footer-logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--amber-bright); flex-shrink: 0; }
     .footer-card strong { color: #fff; display: block; font-size: 0.98rem; }
 
-    /* ====== BARRA FLOTANTE ====== */
     .cart-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 720px;
-      background: rgba(20, 17, 15, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fff;
-      border-radius: 22px;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-      z-index: 100;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 720px; background: rgba(20, 17, 15, 0.92);
+      backdrop-filter: blur(12px); border: 1px solid rgba(245, 158, 11, 0.4); color: #fff;
+      border-radius: 22px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85); z-index: 100;
     }
 
     .cart-info { display: flex; flex-direction: column; }
-
     .cart-count { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-
-    .cart-total {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 0.03em;
-      color: var(--amber-bright);
-      line-height: 1;
-    }
-
+    .cart-total { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--amber-bright); line-height: 1; }
     .cart-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-clear { background: rgba(255, 255, 255, 0.06); color: #d6d3d1; border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .btn-order { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); color: var(--amber-ink); border: none; border-radius: 12px; padding: 11px 18px; font-weight: 800; font-size: 0.92rem; cursor: pointer; box-shadow: var(--shadow-amber); }
 
-    .btn-clear {
-      background: rgba(255, 255, 255, 0.06);
-      color: #d6d3d1;
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .btn-clear:hover { background: rgba(239, 68, 68, 0.18); color: #fecaca; }
-
-    .btn-order {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      color: var(--amber-ink);
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-amber);
-    }
-
-    /* ====== MODAL ====== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 4, 3, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-
+    .modal-overlay { position: fixed; inset: 0; background: rgba(5, 4, 3, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-overlay.active { display: flex; }
-
-    .modal {
-      background: #171412;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius-xl);
-      width: 100%;
-      max-width: 480px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
-      color: var(--ink);
-    }
-
+    .modal { background: #171412; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius-xl); width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 24px; color: var(--ink); }
     .modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
-
-    .modal-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--amber-bright);
-      flex-shrink: 0;
-    }
-
-    .modal h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      color: var(--amber-bright);
-      line-height: 1;
-    }
-
-    .modal-subtitle {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 4px;
-      margin-bottom: 16px;
-    }
-
-    .order-summary {
-      max-height: 190px;
-      overflow-y: auto;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-      color: #e7e5e4;
-    }
-
-    .summary-row:last-child { margin-bottom: 0; }
-
-    .summary-total {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.55rem;
-      letter-spacing: 0.03em;
-      color: var(--amber-bright);
-    }
-
+    .modal-logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--amber-bright); flex-shrink: 0; }
+    .modal h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber-bright); line-height: 1; }
+    .modal-subtitle { font-size: 0.86rem; color: var(--muted); margin: 4px 0 16px; }
+    .order-summary { max-height: 190px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; margin-bottom: 16px; font-size: 0.92rem; }
+    .summary-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #e7e5e4; }
+    .summary-total { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-strong); display: flex; justify-content: space-between; font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--amber-bright); }
     .field-group { margin-bottom: 14px; }
-
-    .field-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--amber-bright);
-      margin-bottom: 7px;
-    }
-
-    .segmented {
-      display: flex;
-      gap: 6px;
-      background: #0e0c0b;
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 4px;
-    }
-
-    .seg-btn {
-      flex: 1;
-      padding: 9px 8px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      line-height: 1.15;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .seg-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-
-    .seg-btn.active {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      color: var(--amber-ink);
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
-    }
-
-    .modal textarea {
-      width: 100%;
-      background: #0e0c0b;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--ink);
-      padding: 11px 13px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      resize: vertical;
-      margin-bottom: 0;
-    }
-
-    .modal textarea:focus {
-      outline: none;
-      border-color: var(--amber);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
-    }
-
-    .field-hint {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .pickup-note {
-      background: rgba(34, 197, 94, 0.08);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #bbf7d0;
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      line-height: 1.4;
-    }
-
+    .field-label { display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--amber-bright); margin-bottom: 7px; }
+    .segmented { display: flex; gap: 6px; background: #0e0c0b; border: 1px solid var(--border-strong); border-radius: 14px; padding: 4px; }
+    .seg-btn { flex: 1; padding: 9px 8px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .seg-btn.active { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); color: var(--amber-ink); }
+    .modal textarea { width: 100%; background: #0e0c0b; border: 1px solid var(--border-strong); border-radius: var(--radius-md); color: var(--ink); padding: 11px 13px; font-family: inherit; font-size: 0.92rem; resize: vertical; }
+    .field-hint { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+    .pickup-note { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); color: #bbf7d0; border-radius: var(--radius-md); padding: 10px 12px; font-size: 0.84rem; }
     .hidden { display: none !important; }
-
     .modal-buttons { display: flex; gap: 10px; margin-top: 18px; }
-
-    .modal-buttons button {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: none;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      background: #26211e;
-      color: #e7e5e4;
-      border: 1px solid var(--border-strong) !important;
-    }
-
+    .modal-buttons button { flex: 1; padding: 12px 14px; border-radius: 12px; border: none; font-family: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    .btn-cancel { background: #26211e; color: #e7e5e4; border: 1px solid var(--border-strong) !important; }
     .btn-send { background: var(--whatsapp); color: #052e16; }
-    .btn-send:hover { background: var(--whatsapp-hover); color: #fff; }
 
-    /* ====== PANTALLAS CHICAS: DOBLE COLUMNA ====== */
     @media (max-width: 640px) {
       body { padding: 12px 10px 120px; }
-
-      .hero { padding: 20px 16px 16px; margin-bottom: 16px; }
-      .sg-stamp { width: 68px; height: 68px; }
-      .hero-bar { font-size: 0.82rem; gap: 8px; }
-
-      .daily-banner { padding: 14px 16px; margin-bottom: 18px; gap: 10px; }
-      .daily-title { font-size: 1.5rem; }
-      .daily-price { font-size: 2rem; }
-      .daily-add-btn { padding: 8px 12px; font-size: 0.8rem; }
-
-      .carousel-slide { height: 290px; padding: 16px; }
+      .menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .menu-item { flex-direction: column; align-items: stretch; padding: 12px; border-radius: 16px; }
+      .item-controls { width: 100%; justify-content: space-between; margin-top: auto; }
       .slide-actions { width: 100%; justify-content: space-between; }
-      .carousel-btn { width: 34px; height: 34px; font-size: 1rem; }
-
-      .section-header { margin-bottom: 10px; padding: 0 2px; }
-      .section-title { font-size: 1.6rem; }
-      .section-note { font-size: 0.68rem; text-align: right; }
-
-      .menu-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        align-items: stretch;
-      }
-
-      .menu-item {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px;
-        border-radius: 16px;
-        height: 100%;
-      }
-
-      .item-info { display: flex; flex-direction: column; flex: 1; }
-      .item-title-row { gap: 4px; align-items: flex-start; }
-      .item-name { font-size: 0.86rem; line-height: 1.18; }
-
-      .badge-featured {
-        font-size: 0.56rem;
-        padding: 2px 6px;
-        letter-spacing: 0.04em;
-      }
-
-      .item-desc {
-        margin-top: 4px;
-        font-size: 0.72rem;
-        line-height: 1.25;
-      }
-
-      .item-controls {
-        width: 100%;
-        justify-content: space-between;
-        align-items: center;
-        gap: 6px;
-        margin-top: auto;
-      }
-
-      .item-price { font-size: 1.32rem; min-width: auto; text-align: left; }
-      .qty-control { padding: 2px; gap: 1px; }
-      .qty-btn { width: 26px; height: 26px; font-size: 0.92rem; }
-      .qty-value { min-width: 18px; font-size: 0.8rem; }
-
-      .footer-card { padding: 14px 16px; font-size: 0.82rem; }
-      .footer-logo { width: 44px; height: 44px; }
-
-      .cart-bar {
-        bottom: 10px;
-        width: calc(100% - 20px);
-        padding: 10px 12px;
-        border-radius: 18px;
-        gap: 8px;
-      }
-
-      .cart-count { font-size: 0.68rem; }
-      .cart-total { font-size: 1.45rem; }
-      .btn-clear { padding: 8px 10px; font-size: 0.78rem; }
-      .btn-order { padding: 9px 12px; font-size: 0.84rem; }
-
-      .modal { padding: 18px; }
-      .seg-btn { font-size: 0.72rem; padding: 8px 4px; }
-    }
-
-    @media (max-width: 330px) {
-      .menu-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1031,26 +319,22 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-    
           <h1 class="title">El Sabor de <span>SG</span></h1>
-          <p class="subtitle">Te ofrece a domicilio, un amplio menú a eleccion de la web al whatsapp</p>
+          <p class="subtitle">Te ofrece a domicilio, un amplio menú a elección de la web al WhatsApp</p>
         </div>
         <div class="sg-stamp" aria-hidden="true">
           <img src="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" alt="El Sabor de SG">
         </div>
       </div>
-
       <div class="hero-bar">
-        
         <a class="phone-pill" href="tel:091296379">📞 091 296 379</a>
       </div>
     </header>
 
     <section class="daily-banner" aria-label="Menú diario al mediodía">
       <div class="daily-info">
-        
-<h2 class="daily-title">Menú diario al mediodía</h2>
-<p class="daily-desc">Variado todos los días</p>
+        <h2 class="daily-title">Menú diario al mediodía</h2>
+        <p class="daily-desc">Variado todos los días</p>
       </div>
       <div class="daily-action">
         <span class="daily-price">$230</span>
@@ -1066,7 +350,6 @@
         </div>
         <span class="section-note">Deslizá o tocá +</span>
       </div>
-
       <div class="carousel-shell" id="carousel-shell">
         <div class="carousel-viewport">
           <div class="carousel-track" id="carousel-track"></div>
@@ -1081,20 +364,22 @@
       <div class="section-header">
         <div class="section-title-wrap">
           <span class="section-icon">🥙</span>
-          <h2 class="section-title" id="main-heading">Carta Principal</h2> </div>
-<span class="section-note">WEB EN EDICION...</span>
+          <h2 class="section-title" id="main-heading">Carta Principal</h2>
+        </div>
+        <span class="section-note">Pedidos al momento</span>
       </div>
- <div class="menu-list" id="main-menu"></div>
+      <div class="menu-list" id="main-menu"></div>
     </section>
 
     <section class="section" aria-labelledby="kids-heading">
       <div class="section-header">
         <div class="section-title-wrap">
           <span class="section-icon">⭐</span>
-          <h2 class="section-title" id="kids-heading">Menú Infantil</h2> </div>
-  <span class="section-note">Clásicos</span>
+          <h2 class="section-title" id="kids-heading">Menú Infantil</h2>
+        </div>
+        <span class="section-note">Clásicos</span>
       </div>
-  <div class="menu-list" id="kids-menu"></div>
+      <div class="menu-list" id="kids-menu"></div>
     </section>
 
     <footer class="footer-card">
@@ -1102,10 +387,10 @@
         <img class="footer-logo" src="https://i.ibb.co/qMk1Vnfy/FB-IMG-1798518647350.jpg" alt="El Sabor de SG">
         <div>
           <strong>Pedidos al 091296379</strong>
-Delivery a domicilio · Menú diario al mediodía
+          Delivery a domicilio · Menú diario al mediodía
         </div>
       </div>
-<span>El Sabor de SG · Hecho al momento</span>
+      <span>El Sabor de SG · Hecho al momento</span>
     </footer>
   </div>
 
@@ -1127,12 +412,11 @@ Delivery a domicilio · Menú diario al mediodía
         <h3 id="modal-title">Tu Pedido</h3>
       </div>
       <p class="modal-subtitle">Revisá las cantidades, elegí entrega y pago, y enviá por WhatsApp.</p>
-
       <div class="order-summary" id="order-summary"></div>
 
       <div class="field-group">
         <span class="field-label">Tipo de entrega</span>
-        <div class="segmented" id="order-type-seg" role="group" aria-label="Tipo de entrega">
+        <div class="segmented" id="order-type-seg">
           <button type="button" class="seg-btn active" data-order-type="delivery">🛵 Delivery</button>
           <button type="button" class="seg-btn" data-order-type="pickup">🏪 Retiro en local</button>
         </div>
@@ -1150,7 +434,7 @@ Delivery a domicilio · Menú diario al mediodía
 
       <div class="field-group">
         <span class="field-label">Forma de pago</span>
-        <div class="segmented" id="payment-seg" role="group" aria-label="Forma de pago">
+        <div class="segmented" id="payment-seg">
           <button type="button" class="seg-btn active" data-payment="efectivo">💵 Efectivo</button>
           <button type="button" class="seg-btn" data-payment="transferencia">🏦 Transferencia</button>
           <button type="button" class="seg-btn" data-payment="mercadopago">📱 Mercado Pago</button>
@@ -1193,100 +477,36 @@ Delivery a domicilio · Menú diario al mediodía
     ];
 
     const featuredDishes = [
-      {
-        id: 0,
-        word: "EL SABOR <span>DE SG</span>",
-        kicker: "🔥 Te ofrece a domicilio",
-        desc: "Milanesas, panchos, papas y menú diario al mediodía",
-        price: null,
-        image: BRAND_IMAGE,
-        brand: true
-      },
-      {
-        id: 14,
-        word: "MENÚ <span>DEL DÍA</span>",
-        kicker: "☀️ Al mediodía",
-        desc: "Variado todos los días — $230",
-        price: 230,
-        image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        id: 4,
-        word: "SUPREMO <span>BÚNKER</span>",
-        kicker: "🍔 El más completo",
-        desc: "Doble pancho, muzza, granos, panceta, huevo y papas pay",
-        price: 390,
-        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        id: 5,
-        word: "PAPAS <span>SABROCITAS</span>",
-        kicker: "🧀 Cheddar & panceta",
-        desc: "Papas fritas con queso cheddar, panceta y huevo",
-        price: 250,
-        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        id: 1,
-        word: "MILA <span>AL PAN</span>",
-        kicker: "🥩 Carne picada",
-        desc: "Con lechuga, tomate, mayo y huevo",
-        price: 180,
-        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        id: 13,
-        word: "PANCHO <span>CLÁSICO</span>",
-        kicker: "🌭 Con papas pay",
-        desc: "Mayo, Ketchup y Papas Pay",
-        price: 100,
-        image: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1000&q=80"
-      }
+      { id: 0, word: "EL SABOR <span>DE SG</span>", kicker: "🔥 Te ofrece a domicilio", desc: "Milanesas, panchos, papas y menú diario al mediodía", price: null, image: BRAND_IMAGE, brand: true },
+      { id: 14, word: "MENÚ <span>DEL DÍA</span>", kicker: "☀️ Al mediodía", desc: "Variado todos los días — $230", price: 230, image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80" },
+      { id: 4, word: "SUPREMO <span>BÚNKER</span>", kicker: "🍔 El más completo", desc: "Doble pancho, muzza, granos, panceta, huevo y papas pay", price: 390, image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80" },
+      { id: 5, word: "PAPAS <span>SABROCITAS</span>", kicker: "🧀 Cheddar & panceta", desc: "Papas fritas con queso cheddar, panceta y huevo", price: 250, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80" },
+      { id: 1, word: "MILA <span>AL PAN</span>", kicker: "🥩 Carne picada", desc: "Con lechuga, tomate, mayo y huevo", price: 180, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1000&q=80" },
+      { id: 13, word: "PANCHO <span>CLÁSICO</span>", kicker: "🌭 Con papas pay", desc: "Mayo, Ketchup y Papas Pay", price: 100, image: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1000&q=80" }
     ];
 
     const WHATSAPP_NUMBER = "59891296379";
+    const ALL_ITEMS = [...mainMenuItems, ...kidsMenuItems];
     const cart = {};
-
     let orderType = "delivery";
     let paymentMethod = "efectivo";
+    const PAYMENT_LABELS = { efectivo: "Efectivo", transferencia: "Transferencia", mercadopago: "Mercado Pago" };
 
-    const PAYMENT_LABELS = {
-      efectivo: "Efectivo",
-      transferencia: "Transferencia",
-      mercadopago: "Mercado Pago"
-    };
-
-    const ALL_ITEMS = [...mainMenuItems, ...kidsMenuItems];
-
-    /* ===== CARRUSEL ===== */
     const track = document.getElementById("carousel-track");
     const dotsContainer = document.getElementById("carousel-dots");
-    const prevBtn = document.getElementById("carousel-prev");
-    const nextBtn = document.getElementById("carousel-next");
     const carouselShell = document.getElementById("carousel-shell");
-
-    let currentSlide = 0;
-    let autoplayTimer = null;
-    let touchStartX = 0;
-    let touchEndX = 0;
+    let currentSlide = 0, autoplayTimer = null, touchStartX = 0;
 
     function renderCarousel() {
       track.innerHTML = "";
       dotsContainer.innerHTML = "";
-
       featuredDishes.forEach((dish, index) => {
         const slide = document.createElement("div");
         slide.className = `carousel-slide ${index === 0 ? "active" : ""}`;
-
-        const actionsHTML = dish.brand ? "" : `
-          <div class="slide-actions">
-            <span class="slide-price">$${dish.price}</span>
-            <button class="slide-add-btn" type="button">+ Agregar</button>
-          </div>
-        `;
-
+        const actionsHTML = dish.brand ? "" : `<div class="slide-actions"><span class="slide-price">$${dish.price}</span><button class="slide-add-btn" type="button">+ Agregar</button></div>`;
+        const loadingAttr = index === 0 ? "eager" : "lazy";
         slide.innerHTML = `
-          <img class="slide-img" src="${dish.image}" alt="${dish.word.replace(/<[^>]+>/g, "")}" loading="lazy">
+          <img class="slide-img" src="${dish.image}" alt="${dish.word.replace(/<[^>]+>/g, "")}" loading="${loadingAttr}">
           <div class="slide-overlay"></div>
           <div class="slide-content">
             <div class="slide-text">
@@ -1295,9 +515,7 @@ Delivery a domicilio · Menú diario al mediodía
               <p class="slide-desc">${dish.desc}</p>
             </div>
             ${actionsHTML}
-          </div>
-        `;
-
+          </div>`;
         if (!dish.brand) {
           slide.querySelector(".slide-add-btn").addEventListener("click", () => {
             const item = ALL_ITEMS.find(i => i.id === dish.id);
@@ -1309,80 +527,44 @@ Delivery a domicilio · Menú diario al mediodía
             }
           });
         }
-
         track.appendChild(slide);
-
         const dot = document.createElement("button");
         dot.className = `dot ${index === 0 ? "active" : ""}`;
         dot.type = "button";
-        dot.setAttribute("aria-label", `Ir al plato ${index + 1}`);
-        dot.addEventListener("click", () => {
-          goToSlide(index);
-          resetAutoplay();
-        });
+        dot.addEventListener("click", () => { goToSlide(index); resetAutoplay(); });
         dotsContainer.appendChild(dot);
       });
     }
 
     function goToSlide(index) {
-      const total = featuredDishes.length;
-      currentSlide = (index + total) % total;
+      currentSlide = (index + featuredDishes.length) % featuredDishes.length;
       track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-      document.querySelectorAll(".carousel-slide").forEach((s, i) => {
-        s.classList.toggle("active", i === currentSlide);
-      });
-      document.querySelectorAll(".dot").forEach((d, i) => {
-        d.classList.toggle("active", i === currentSlide);
-      });
+      document.querySelectorAll(".carousel-slide").forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
     }
+    const nextSlide = () => goToSlide(currentSlide + 1);
+    const prevSlide = () => goToSlide(currentSlide - 1);
+    const startAutoplay = () => { stopAutoplay(); autoplayTimer = setInterval(nextSlide, 4200); };
+    const stopAutoplay = () => { if (autoplayTimer) clearInterval(autoplayTimer); };
+    const resetAutoplay = () => { stopAutoplay(); startAutoplay(); };
 
-    function nextSlide() { goToSlide(currentSlide + 1); }
-    function prevSlide() { goToSlide(currentSlide - 1); }
-
-    function startAutoplay() {
-      stopAutoplay();
-      autoplayTimer = setInterval(nextSlide, 4200);
-    }
-
-    function stopAutoplay() {
-      if (autoplayTimer) clearInterval(autoplayTimer);
-    }
-
-    function resetAutoplay() {
-      stopAutoplay();
-      startAutoplay();
-    }
-
-    nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
-    prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
-
+    document.getElementById("carousel-next").addEventListener("click", () => { nextSlide(); resetAutoplay(); });
+    document.getElementById("carousel-prev").addEventListener("click", () => { prevSlide(); resetAutoplay(); });
     carouselShell.addEventListener("mouseenter", stopAutoplay);
     carouselShell.addEventListener("mouseleave", startAutoplay);
-
-    track.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      stopAutoplay();
-    }, { passive: true });
-
-    track.addEventListener("touchend", (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 40) {
-        if (diff > 0) nextSlide();
-        else prevSlide();
-      }
+    track.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; stopAutoplay(); }, { passive: true });
+    track.addEventListener("touchend", e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) diff > 0 ? nextSlide() : prevSlide();
       startAutoplay();
     }, { passive: true });
 
-    /* ===== MENÚ ===== */
     function renderMenu(items, containerId) {
       const container = document.getElementById(containerId);
       items.forEach(item => {
         const el = document.createElement("article");
         el.className = `menu-item ${item.highlight ? "highlight" : ""}`;
         el.dataset.id = item.id;
-
         el.innerHTML = `
           <div class="item-info">
             <div class="item-title-row">
@@ -1394,14 +576,12 @@ Delivery a domicilio · Menú diario al mediodía
           </div>
           <div class="item-controls">
             <span class="item-price">$${item.price}</span>
-            <div class="qty-control" aria-label="Cantidad de ${item.name}">
-              <button class="qty-btn minus" type="button" aria-label="Restar ${item.name}">−</button>
+            <div class="qty-control">
+              <button class="qty-btn minus" type="button">−</button>
               <span class="qty-value" data-qty>0</span>
-              <button class="qty-btn add" type="button" aria-label="Sumar ${item.name}">+</button>
+              <button class="qty-btn add" type="button">+</button>
             </div>
-          </div>
-        `;
-
+          </div>`;
         el.querySelector(".add").addEventListener("click", () => changeQty(item, 1));
         el.querySelector(".minus").addEventListener("click", () => changeQty(item, -1));
         container.appendChild(el);
@@ -1409,50 +589,32 @@ Delivery a domicilio · Menú diario al mediodía
     }
 
     function changeQty(item, delta) {
-      const current = cart[item.id]?.qty || 0;
-      const next = Math.max(0, current + delta);
-
-      if (next === 0) {
-        delete cart[item.id];
-      } else {
-        cart[item.id] = { item, qty: next };
-      }
-
-      syncItemUI(item.id, next);
+      const next = Math.max(0, (cart[item.id]?.qty || 0) + delta);
+      if (next === 0) delete cart[item.id];
+      else cart[item.id] = { item, qty: next };
+      const el = document.querySelector(`.menu-item[data-id="${item.id}"]`);
+      if (el) { el.querySelector("[data-qty]").textContent = next; el.classList.toggle("has-qty", next > 0); }
       updateCartUI();
-    }
-
-    function syncItemUI(id, qty) {
-      const el = document.querySelector(`.menu-item[data-id="${id}"]`);
-      if (!el) return;
-      el.querySelector("[data-qty]").textContent = qty;
-      el.classList.toggle("has-qty", qty > 0);
     }
 
     function updateCartUI() {
       const entries = Object.values(cart);
       const totalItems = entries.reduce((acc, c) => acc + c.qty, 0);
       const totalPrice = entries.reduce((acc, c) => acc + c.item.price * c.qty, 0);
-
-      document.getElementById("cart-count").textContent =
-        totalItems === 0
-          ? "0 productos seleccionados"
-          : `${totalItems} ${totalItems === 1 ? "producto seleccionado" : "productos seleccionados"}`;
-
+      document.getElementById("cart-count").textContent = totalItems === 0 ? "0 productos seleccionados" : `${totalItems} ${totalItems === 1 ? "producto seleccionado" : "productos seleccionados"}`;
       document.getElementById("cart-total").textContent = `Total: $${totalPrice}`;
     }
 
-    function clearCart() {
+    document.getElementById("btn-clear").addEventListener("click", () => {
       Object.keys(cart).forEach(id => {
         delete cart[id];
-        syncItemUI(id, 0);
+        const el = document.querySelector(`.menu-item[data-id="${id}"]`);
+        if (el) { el.querySelector("[data-qty]").textContent = 0; el.classList.remove("has-qty"); }
       });
       updateCartUI();
-    }
+    });
 
-    document.getElementById("btn-clear").addEventListener("click", clearCart);
-
-    document.getElementById("btn-add-daily").addEventListener("click", (e) => {
+    document.getElementById("btn-add-daily").addEventListener("click", e => {
       const dailyItem = ALL_ITEMS.find(i => i.id === 14);
       if (!dailyItem) return;
       changeQty(dailyItem, 1);
@@ -1461,127 +623,50 @@ Delivery a domicilio · Menú diario al mediodía
       setTimeout(() => { btn.textContent = "+ Agregar al pedido"; }, 900);
     });
 
-    /* ===== MODAL ===== */
     const modalOverlay = document.getElementById("modal-overlay");
-    const orderSummary = document.getElementById("order-summary");
-    const orderAddress = document.getElementById("order-address");
-    const orderNotes = document.getElementById("order-notes");
-    const deliveryBlock = document.getElementById("delivery-block");
-    const pickupBlock = document.getElementById("pickup-block");
-
     function openModal() {
       const entries = Object.values(cart);
-      if (entries.length === 0) {
-        alert("Agregá al menos un producto antes de revisar el pedido.");
-        return;
-      }
-
+      if (!entries.length) return alert("Agregá al menos un producto antes de revisar el pedido.");
       let total = 0;
-      const rows = entries.map(({ item, qty }) => {
-        const subtotal = item.price * qty;
-        total += subtotal;
-        return `<div class="summary-row"><span>${qty} × ${item.name}</span><strong>$${subtotal}</strong></div>`;
-      }).join("");
-
-      orderSummary.innerHTML = `
-        ${rows}
-        <div class="summary-total"><span>Total</span><span>$${total}</span></div>
-      `;
-
+      const rows = entries.map(({ item, qty }) => { const sub = item.price * qty; total += sub; return `<div class="summary-row"><span>${qty} × ${item.name}</span><strong>$${sub}</strong></div>`; }).join("");
+      document.getElementById("order-summary").innerHTML = `${rows}<div class="summary-total"><span>Total</span><span>$${total}</span></div>`;
       modalOverlay.classList.add("active");
       document.body.classList.add("modal-open");
     }
-
-    function closeModal() {
-      modalOverlay.classList.remove("active");
-      document.body.classList.remove("modal-open");
-    }
+    const closeModal = () => { modalOverlay.classList.remove("active"); document.body.classList.remove("modal-open"); };
 
     document.getElementById("btn-open-modal").addEventListener("click", openModal);
     document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
 
-    modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) closeModal();
-    });
+    document.querySelectorAll("[data-order-type]").forEach(btn => btn.addEventListener("click", () => {
+      orderType = btn.dataset.orderType;
+      document.querySelectorAll("[data-order-type]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("delivery-block").classList.toggle("hidden", orderType !== "delivery");
+      document.getElementById("pickup-block").classList.toggle("hidden", orderType === "delivery");
+    }));
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modalOverlay.classList.contains("active")) closeModal();
-    });
+    document.querySelectorAll("[data-payment]").forEach(btn => btn.addEventListener("click", () => {
+      paymentMethod = btn.dataset.payment;
+      document.querySelectorAll("[data-payment]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
 
-    /* ===== TIPO DE ENTREGA ===== */
-    const orderTypeBtns = document.querySelectorAll("[data-order-type]");
-
-    orderTypeBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        orderType = btn.dataset.orderType;
-        orderTypeBtns.forEach(b => b.classList.toggle("active", b === btn));
-
-        if (orderType === "delivery") {
-          deliveryBlock.classList.remove("hidden");
-          pickupBlock.classList.add("hidden");
-        } else {
-          deliveryBlock.classList.add("hidden");
-          pickupBlock.classList.remove("hidden");
-        }
-      });
-    });
-
-    /* ===== FORMA DE PAGO ===== */
-    const paymentBtns = document.querySelectorAll("[data-payment]");
-
-    paymentBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        paymentMethod = btn.dataset.payment;
-        paymentBtns.forEach(b => b.classList.toggle("active", b === btn));
-      });
-    });
-
-    /* ===== ENVIAR POR WHATSAPP ===== */
     document.getElementById("btn-send-wa").addEventListener("click", () => {
       const entries = Object.values(cart);
-      if (entries.length === 0) return;
-
-      if (orderType === "delivery") {
-        const address = orderAddress.value.trim();
-        if (!address) {
-          alert("Escribí tu dirección para el envío a domicilio (o elegí Retiro en local).");
-          orderAddress.focus();
-          return;
-        }
-      }
-
-      let total = 0;
-      let message = "*Pedido — El Sabor de SG*\n\n";
-
-      entries.forEach(({ item, qty }) => {
-        const subtotal = item.price * qty;
-        total += subtotal;
-        message += `• ${qty}x ${item.name} — $${subtotal}\n`;
-      });
-
-      message += `\n*Total: $${total}*`;
-
-      if (orderType === "delivery") {
-        message += `\n\n📦 *Entrega:* Delivery a domicilio`;
-        message += `\n📍 *Dirección:* ${orderAddress.value.trim()}`;
-        message += `\n🚚 *Envío:* A coordinar según zona`;
-      } else {
-        message += `\n\n🏪 *Entrega:* Retiro en local (a coordinar)`;
-      }
-
-      message += `\n💳 *Forma de pago:* ${PAYMENT_LABELS[paymentMethod]}`;
-
-      const notes = orderNotes.value.trim();
-      if (notes) {
-        message += `\n\n📝 *Notas:* ${notes}`;
-      }
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank");
+      if (!entries.length) return;
+      const address = document.getElementById("order-address").value.trim();
+      if (orderType === "delivery" && !address) return alert("Escribí tu dirección para el envío a domicilio.");
+      let total = 0, msg = "*Pedido — El Sabor de SG*\n\n";
+      entries.forEach(({ item, qty }) => { const sub = item.price * qty; total += sub; msg += `• ${qty}x ${item.name} — $${sub}\n`; });
+      msg += `\n*Total: $${total}*\n\n`;
+      msg += orderType === "delivery" ? `📦 *Entrega:* Delivery\n📍 *Dirección:* ${address}\n🚚 *Envío:* A coordinar\n` : `🏪 *Entrega:* Retiro en local\n`;
+      msg += `💳 *Pago:* ${PAYMENT_LABELS[paymentMethod]}`;
+      const notes = document.getElementById("order-notes").value.trim();
+      if (notes) msg += `\n\n📝 *Notas:* ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
       closeModal();
     });
 
-    /* ===== INIT ===== */
     renderCarousel();
     renderMenu(mainMenuItems, "main-menu");
     renderMenu(kidsMenuItems, "kids-menu");
