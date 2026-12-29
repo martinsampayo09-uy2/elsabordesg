@@ -6,20 +6,19 @@
   <title>El Sabor de SG — Carta y Pedidos</title>
 
   <!-- ===== IMAGEN Y DATOS DEL ENLACE AL COMPARTIR ===== -->
-  <meta name="description" content="Burgers, milanesas y papas al momento. Hacé tu pedido a domicilio por WhatsApp al 091 296 379.">
+  <meta name="description" content="Burgers, milanesas y papas al momento. Hacé tu pedido a domicilio o retiro por WhatsApp al 091 296 379.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="El Sabor de SG — Carta y Pedidos">
-  <meta property="og:description" content="Burgers, milanesas y papas al momento. Pedidos a domicilio al 091 296 379.">
+  <meta property="og:description" content="Burgers, milanesas y papas al momento. Delivery o retiro. Pedidos al 091 296 379.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&h=630&q=80">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hamburguesa de El Sabor de SG">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="El Sabor de SG — Carta y Pedidos">
-  <meta name="twitter:description" content="Burgers, milanesas y papas al momento. Pedidos a domicilio al 091 296 379.">
+  <meta name="twitter:description" content="Burgers, milanesas y papas al momento. Delivery o retiro. Pedidos al 091 296 379.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&h=630&q=80">
 
-  <!-- Favicon con imagen (emoji) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +66,10 @@
       padding: 20px 14px 130px;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     .page {
@@ -216,7 +219,7 @@
       transform: translateY(-1px);
     }
 
-    /* ================= CARRUSEL DE PLATOS ================= */
+    /* ================= CARRUSEL ================= */
     .carousel-section {
       margin-bottom: 26px;
     }
@@ -421,7 +424,7 @@
       background: var(--amber-bright);
     }
 
-    /* Encabezados de sección */
+    /* Secciones */
     .section {
       margin-bottom: 28px;
     }
@@ -624,6 +627,7 @@
       font-size: 0.98rem;
     }
 
+    /* Barra flotante */
     .cart-bar {
       position: fixed;
       bottom: 16px;
@@ -698,6 +702,7 @@
       box-shadow: var(--shadow-amber);
     }
 
+    /* ================= MODAL ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -719,7 +724,9 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius-xl);
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
       color: var(--ink);
@@ -741,7 +748,7 @@
     }
 
     .order-summary {
-      max-height: 220px;
+      max-height: 190px;
       overflow-y: auto;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -758,6 +765,10 @@
       color: #e7e5e4;
     }
 
+    .summary-row:last-child {
+      margin-bottom: 0;
+    }
+
     .summary-total {
       margin-top: 12px;
       padding-top: 12px;
@@ -771,12 +782,54 @@
       color: var(--amber-bright);
     }
 
-    .modal label {
+    /* Campos del pedido */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber-bright);
+      margin-bottom: 7px;
+    }
+
+    .segmented {
+      display: flex;
+      gap: 6px;
+      background: #0e0c0b;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
       font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: var(--amber-ink);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
     }
 
     .modal textarea {
@@ -789,17 +842,40 @@
       font-family: inherit;
       font-size: 0.92rem;
       resize: vertical;
-      margin-bottom: 18px;
+      margin-bottom: 0;
     }
 
     .modal textarea:focus {
       outline: none;
       border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    .field-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .pickup-note {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .modal-buttons {
       display: flex;
       gap: 10px;
+      margin-top: 18px;
     }
 
     .modal-buttons button {
@@ -807,6 +883,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: none;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
@@ -821,6 +898,11 @@
     .btn-send {
       background: var(--whatsapp);
       color: #052e16;
+    }
+
+    .btn-send:hover {
+      background: var(--whatsapp-hover);
+      color: #fff;
     }
 
     @media (max-width: 560px) {
@@ -854,6 +936,11 @@
       .item-price {
         text-align: left;
       }
+
+      .seg-btn {
+        font-size: 0.76rem;
+        padding: 9px 5px;
+      }
     }
   </style>
 </head>
@@ -863,7 +950,7 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <div class="tag-open">Delivery a domicilio</div>
+          <div class="tag-open">Delivery y retiro</div>
           <h1 class="title">El Sabor de <span>SG</span></h1>
           <p class="subtitle">Burgers, milanesas y papas al momento</p>
         </div>
@@ -929,6 +1016,7 @@
     </footer>
   </div>
 
+  <!-- Barra flotante -->
   <div class="cart-bar" role="region" aria-label="Resumen de pedido">
     <div class="cart-info">
       <span class="cart-count" id="cart-count">0 productos seleccionados</span>
@@ -940,13 +1028,51 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <!-- Modal de pedido -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <h3 id="modal-title">Tu Pedido</h3>
-      <p class="modal-subtitle">Revisá las cantidades y agregá tu dirección antes de enviar.</p>
+      <p class="modal-subtitle">Revisá las cantidades, elegí entrega y pago, y enviá por WhatsApp.</p>
+
       <div class="order-summary" id="order-summary"></div>
-      <label for="order-notes">Dirección, barrio o aclaraciones</label>
-      <textarea id="order-notes" rows="2" placeholder="Ej: Calle y número, apto, sin cebolla..."></textarea>
+
+      <!-- Tipo de entrega -->
+      <div class="field-group">
+        <span class="field-label">Tipo de entrega</span>
+        <div class="segmented" id="order-type-seg" role="group" aria-label="Tipo de entrega">
+          <button type="button" class="seg-btn active" data-order-type="delivery">🛵 Delivery</button>
+          <button type="button" class="seg-btn" data-order-type="pickup">🏪 Retiro en local</button>
+        </div>
+      </div>
+
+      <!-- Dirección (solo delivery) -->
+      <div class="field-group" id="delivery-block">
+        <label class="field-label" for="order-address">Dirección de entrega</label>
+        <textarea id="order-address" rows="2" placeholder="Calle, número, apto, barrio..."></textarea>
+        <p class="field-hint">El costo de envío se coordina por WhatsApp según tu zona.</p>
+      </div>
+
+      <!-- Nota de retiro (solo pickup) -->
+      <div class="field-group hidden" id="pickup-block">
+        <div class="pickup-note">🏪 <strong>Retiro en local:</strong> pasás a buscar tu pedido. Coordinamos el punto y horario por WhatsApp.</div>
+      </div>
+
+      <!-- Forma de pago -->
+      <div class="field-group">
+        <span class="field-label">Forma de pago</span>
+        <div class="segmented" id="payment-seg" role="group" aria-label="Forma de pago">
+          <button type="button" class="seg-btn active" data-payment="efectivo">💵 Efectivo</button>
+          <button type="button" class="seg-btn" data-payment="transferencia">🏦 Transferencia</button>
+          <button type="button" class="seg-btn" data-payment="mercadopago">📱 Mercado Pago</button>
+        </div>
+      </div>
+
+      <!-- Notas -->
+      <div class="field-group">
+        <label class="field-label" for="order-notes">Notas adicionales</label>
+        <textarea id="order-notes" rows="2" placeholder="Ej: sin cebolla, tocar timbre, referencia..."></textarea>
+      </div>
+
       <div class="modal-buttons">
         <button class="btn-cancel" id="btn-close-modal" type="button">Volver</button>
         <button class="btn-send" id="btn-send-wa" type="button">Enviar por WhatsApp</button>
@@ -1019,6 +1145,17 @@
     const WHATSAPP_NUMBER = "59891296379";
     const cart = {};
 
+    // Estado de entrega y pago
+    let orderType = "delivery";      // "delivery" | "pickup"
+    let paymentMethod = "efectivo";  // "efectivo" | "transferencia" | "mercadopago"
+
+    const PAYMENT_LABELS = {
+      efectivo: "Efectivo",
+      transferencia: "Transferencia",
+      mercadopago: "Mercado Pago"
+    };
+
+    // ================= CARRUSEL =================
     const track = document.getElementById("carousel-track");
     const dotsContainer = document.getElementById("carousel-dots");
     const prevBtn = document.getElementById("carousel-prev");
@@ -1128,6 +1265,7 @@
       startAutoplay();
     }, { passive: true });
 
+    // ================= MENÚ =================
     function renderMenu(items, containerId) {
       const container = document.getElementById(containerId);
       items.forEach(item => {
@@ -1203,11 +1341,15 @@
 
     document.getElementById("btn-clear").addEventListener("click", clearCart);
 
+    // ================= MODAL =================
     const modalOverlay = document.getElementById("modal-overlay");
     const orderSummary = document.getElementById("order-summary");
+    const orderAddress = document.getElementById("order-address");
     const orderNotes = document.getElementById("order-notes");
+    const deliveryBlock = document.getElementById("delivery-block");
+    const pickupBlock = document.getElementById("pickup-block");
 
-    document.getElementById("btn-open-modal").addEventListener("click", () => {
+    function openModal() {
       const entries = Object.values(cart);
       if (entries.length === 0) {
         alert("Agregá al menos un producto antes de revisar el pedido.");
@@ -1227,19 +1369,67 @@
       `;
 
       modalOverlay.classList.add("active");
-    });
+      document.body.classList.add("modal-open");
+    }
 
-    document.getElementById("btn-close-modal").addEventListener("click", () => {
+    function closeModal() {
       modalOverlay.classList.remove("active");
-    });
+      document.body.classList.remove("modal-open");
+    }
+
+    document.getElementById("btn-open-modal").addEventListener("click", openModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeModal);
 
     modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) modalOverlay.classList.remove("active");
+      if (e.target === modalOverlay) closeModal();
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("active")) closeModal();
+    });
+
+    // ================= SELECCIÓN DE ENTREGA =================
+    const orderTypeBtns = document.querySelectorAll("[data-order-type]");
+
+    orderTypeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        orderType = btn.dataset.orderType;
+        orderTypeBtns.forEach(b => b.classList.toggle("active", b === btn));
+
+        if (orderType === "delivery") {
+          deliveryBlock.classList.remove("hidden");
+          pickupBlock.classList.add("hidden");
+        } else {
+          deliveryBlock.classList.add("hidden");
+          pickupBlock.classList.remove("hidden");
+        }
+      });
+    });
+
+    // ================= SELECCIÓN DE PAGO =================
+    const paymentBtns = document.querySelectorAll("[data-payment]");
+
+    paymentBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        paymentMethod = btn.dataset.payment;
+        paymentBtns.forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // ================= ENVIAR POR WHATSAPP =================
     document.getElementById("btn-send-wa").addEventListener("click", () => {
       const entries = Object.values(cart);
       if (entries.length === 0) return;
+
+      // Validación: si es delivery, pedir dirección
+      if (orderType === "delivery") {
+        const address = orderAddress.value.trim();
+        if (!address) {
+          alert("Escribí tu dirección para el envío a domicilio (o elegí Retiro en local).");
+          orderAddress.focus();
+          return;
+        }
+      }
 
       let total = 0;
       let message = "*Pedido — El Sabor de SG*\n\n";
@@ -1252,16 +1442,30 @@
 
       message += `\n*Total: $${total}*`;
 
+      // Entrega
+      if (orderType === "delivery") {
+        message += `\n\n📦 *Entrega:* Delivery a domicilio`;
+        message += `\n📍 *Dirección:* ${orderAddress.value.trim()}`;
+        message += `\n🚚 *Envío:* A coordinar según zona`;
+      } else {
+        message += `\n\n🏪 *Entrega:* Retiro en local (a coordinar)`;
+      }
+
+      // Pago
+      message += `\n💳 *Forma de pago:* ${PAYMENT_LABELS[paymentMethod]}`;
+
+      // Notas
       const notes = orderNotes.value.trim();
       if (notes) {
-        message += `\n\nDirección / notas: ${notes}`;
+        message += `\n\n📝 *Notas:* ${notes}`;
       }
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
-      modalOverlay.classList.remove("active");
+      closeModal();
     });
 
+    // ================= INIT =================
     renderCarousel();
     renderMenu(mainMenuItems, "main-menu");
     renderMenu(kidsMenuItems, "kids-menu");
